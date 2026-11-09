@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+@import '@fontsource/gloock/latin-400.css';
+@import '@fontsource/figtree/latin-400.css';
+@import '@fontsource/figtree/latin-500.css';
+@import '@fontsource/figtree/latin-600.css';
+@import '@fontsource/figtree/latin-700.css';
+@import '@fontsource/figtree/latin-800.css';
+
+/* Tokens da direção A — Potting Bench (07 Design System v0.2, 2026-11-09). */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 90rem;
+
+  --color-*: initial;
+  --color-bg: #0e3b2c;
+  --color-bg-light: #f2f8f1;
+  --color-surface: #17503c;
+  --color-surface-light: #ffffff;
+  --color-ink: #12201a;
+  --color-ink-inverse: #f2f8f1;
+  --color-muted: #4f5e56;
+  --color-muted-inverse: #b5cbbf;
+  --color-primary: #ffb627;
+  --color-primary-hover: #ffcb5c;
+  --color-primary-pressed: #e89e0c;
+  --color-on-primary: #12201a;
+  --color-accent: #c4552d;
+  /* Terracota para texto pequeno (5,76:1 no claro); o #C4552D puro fica só em preenchimento (07). */
+  --color-accent-text: #a34322;
+  --color-focus: #9be7c4;
+  --color-focus-on-light: #0e3b2c;
+  --color-error: #b3261e;
+  --color-error-on-dark: #ff9c85;
+  --color-success: #1f7a4d;
+  --color-disabled: #dce6df;
+  --color-disabled-ink: #6b7a72;
+  --color-border: #dce6df;
+  --color-border-strong: #4f5e56;
+  --color-border-inverse: #2d5e4b;
+  --color-footer: #121f19;
+  /* Só no ebook e nas folhas impressas. */
+  --color-page: #fbfaf3;
+  --color-page-edge: #e8e4d6;
+  --color-transparent: transparent;
+
+  --font-display: 'Gloock', Georgia, serif;
+  --font-sans: 'Figtree', system-ui, sans-serif;
+
+  /* Escalam do frame 390 até o 1440 (valores do 07 no desktop). */
+  --text-display-xl: clamp(4.5rem, 3.246rem + 5.143vw, 7.875rem);
+  --text-display-xl--line-height: 0.95;
+  --text-h1: clamp(2.75rem, 2.286rem + 1.905vw, 4rem);
+  --text-h1--line-height: 1;
+  --text-h2: clamp(2.125rem, 1.8rem + 1.333vw, 3rem);
+  --text-h2--line-height: 1.07;
+  --text-price-l: clamp(3.5rem, 3.129rem + 1.524vw, 4.5rem);
+  --text-price-l--line-height: 1;
+  --text-price-s: 1.875rem;
+  --text-price-s--line-height: 1.1;
+  --text-logo: clamp(1.5rem, 1.361rem + 0.571vw, 1.875rem);
+  --text-logo--line-height: 1.1;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.3;
+  --text-tag: 1.25rem;
+  --text-tag--line-height: 1.25;
+  --text-h4: 1.1875rem;
+  --text-h4--line-height: 1.35;
+  --text-button: 1.125rem;
+  --text-button--line-height: 1.2;
+  --text-body-l: clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem);
+  --text-body-l--line-height: 1.55;
+  --text-body-m: 1.0625rem;
+  --text-body-m--line-height: 1.55;
+  --text-field: 0.9375rem;
+  --text-field--line-height: 1.3;
+  --text-button-s: 0.9375rem;
+  --text-button-s--line-height: 1.2;
+  --text-body-s: 0.875rem;
+  --text-body-s--line-height: 1.5;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.3;
+
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  --motion-duration-instant: 100ms;
+  --motion-duration-fast: 160ms;
+  --motion-duration-base: 240ms;
+  --motion-duration-slow: 480ms;
+  --motion-duration-settle: 720ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-settle: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --shadow-book: 0 22px 44px rgb(0 0 0 / 0.5);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg-light font-sans text-body-m text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  /* 07: anel de 3 px em tudo que é interativo. Menta no verde, verde no claro (.on-light). */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .on-light :focus-visible,
+  .on-light:focus-visible {
+    outline-color: var(--color-focus-on-light);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Label/Caps (07): Figtree Bold 12, caixa alta, espaçado. */
+@utility label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Gloock: voz da loja (display, títulos, preço, logo). Peso único. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    animation: none !important;
+  }
+}
+
+/* A foto da bancada se funde ao verde nas bordas (desktop): sem retângulo visível. */
+@utility bench-fade {
+  mask-image:
+    linear-gradient(to right, transparent, black 22%, black 86%, transparent),
+    linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+  mask-composite: intersect;
+}

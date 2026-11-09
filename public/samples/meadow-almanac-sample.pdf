@@ -1,0 +1,43 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 553 >>
+stream
+BT
+/F1 11 Tf 1 0 0 1 64 760 Tm (PLANTING CALENDAR + GUIDE) Tj
+/F2 28 Tf 1 0 0 1 64 744 Tm (The Meadow Planting Almanac) Tj
+/F1 14 Tf 1 0 0 1 64 686 Tm (What to sow, month by month, for your growing zone.) Tj
+/F1 12 Tf 1 0 0 1 64 650 Tm (Inside: the guide \(PDF + EPUB\), a printable planting calendar for zones 3 to 10,) Tj
+/F1 12 Tf 1 0 0 1 64 632 Tm (bed planner worksheets with a rotation log, and a frost-date finder.) Tj
+/F1 9 Tf 1 0 0 1 64 600 Tm (Placeholder file. The real edition replaces it before launch. Ebook Meadow - ebookmeadow.com) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000855 00000 n 
+0000000925 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1000
+%%EOF
