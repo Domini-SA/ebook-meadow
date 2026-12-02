@@ -1,3 +1,6 @@
+import kaleImg from '@/assets/photos/kale-harvest.jpg';
+import raisedBedImg from '@/assets/photos/raised-bed.jpg';
+import trowelImg from '@/assets/photos/trowel-bed.jpg';
 import { ctaLabel, faq, forYou, pricing, refund } from '@/shared/content';
 import {
   ButtonLink,
@@ -12,14 +15,10 @@ import {
   Reveal,
 } from '@/shared/design-system';
 
-// Posição das três estacas no canteiro (06): etiqueta + estaca terracota até a terra.
-const STAKES = [
-  { tag: 'left-[3%] top-[0%]', post: 'left-[8%] top-[12%] h-[74%]' },
-  { tag: 'left-[39%] top-[19%]', post: 'left-[44%] top-[31%] h-[55%]' },
-  { tag: 'left-[9%] top-[39%]', post: 'left-[14%] top-[51%] h-[35%]' },
-];
+// Posição das três etiquetas sobre a foto do canteiro (06).
+const STAKES = [{ tag: 'left-[4%] top-[5%]' }, { tag: 'left-[40%] top-[22%]' }, { tag: 'left-[10%] top-[40%]' }];
 
-/** "Made for small plots": três estacas fincadas num canteiro. */
+/** "Made for small plots": três etiquetas sobre a foto de um canteiro elevado. */
 export function ForYou() {
   return (
     <section aria-labelledby="for-you-title" className="on-light bg-bg-light py-20 md:py-28">
@@ -39,14 +38,30 @@ export function ForYou() {
           </Reveal>
         </div>
 
-        {/* Desktop: estacas posicionadas. Mobile: etiquetas empilhadas, estaca à esquerda. */}
+        {/* Desktop: foto do canteiro com as etiquetas por cima. Mobile: foto e etiquetas empilhadas, estaca à esquerda. */}
         <Reveal i={1}>
-          <div className="relative hidden aspect-[660/500] lg:block">
-            <span aria-hidden className="absolute inset-x-0 bottom-0 h-[14%] rounded-lg bg-footer" />
+          <img
+            src={raisedBedImg}
+            alt={forYou.photoAlt}
+            width={1024}
+            height={724}
+            loading="lazy"
+            decoding="async"
+            className="mb-8 aspect-[4/3] w-full rounded-lg object-cover object-[50%_70%] lg:hidden"
+          />
+          <div className="relative hidden aspect-[660/500] overflow-hidden rounded-lg lg:block">
+            <img
+              src={raisedBedImg}
+              alt={forYou.photoAlt}
+              width={1024}
+              height={724}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 size-full object-cover object-[50%_70%]"
+            />
             <ul aria-label={forYou.stakesLabel} className="absolute inset-0">
               {forYou.stakes.map((s, i) => (
                 <li key={s.line}>
-                  <span aria-hidden className={cn('absolute w-1.5 bg-accent', STAKES[i]!.post)} />
                   <PlantTag
                     tone="marigold"
                     eyebrow={s.eyebrow}
@@ -101,6 +116,15 @@ export function Pricing() {
           </Reveal>
         </div>
         <Reveal i={2}>
+          <img
+            src={kaleImg}
+            alt={pricing.photoAlt}
+            width={1024}
+            height={682}
+            loading="lazy"
+            decoding="async"
+            className="mb-5 aspect-[3/2] w-full rounded-lg object-cover"
+          />
           <PriceTag />
           <ButtonLink href="/checkout" className="mt-5 w-full">
             {ctaLabel}
@@ -143,6 +167,17 @@ export function Faq() {
           </Reveal>
           <Reveal as="h2" i={1} id="faq-title" className="mt-3 display text-h1 text-bg">
             {faq.title}
+          </Reveal>
+          <Reveal i={2} className="mt-8 hidden md:block lg:mt-10">
+            <img
+              src={trowelImg}
+              alt={faq.photoAlt}
+              width={1024}
+              height={683}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/9] w-full rounded-lg object-cover lg:aspect-[4/5]"
+            />
           </Reveal>
         </div>
         <Reveal i={1}>

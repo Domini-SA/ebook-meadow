@@ -91,6 +91,7 @@ export const calendar = {
   cardEyebrow: (z: number, last: string, first: string) => `Zone ${z} · Last frost ${last} · First frost ${first}`,
   cardEyebrowShort: (z: number, last: string, first: string) => `Zone ${z} · Frost ${last} – ${first}`,
   cardTitle: 'Your year, at a glance',
+  photoAlt: 'Young cabbage transplants set out in mulched raised beds in spring',
   zoneGroup: 'Growing zone',
   zone: (z: number) => `Zone ${z}`,
   caption: (z: number) => `Planting calendar for zone ${z}: sowing, transplant and harvest windows by month`,
@@ -111,6 +112,7 @@ export const forYou = {
     { eyebrow: 'Always a month late?', line: 'The date goes on your wall' },
   ],
   stakesLabel: 'Three plant tags in a garden bed',
+  photoAlt: 'A small wooden raised bed with young plants, pine-straw mulch and orange plant tags',
   notFor: 'Not for: commercial growers, greenhouse operations, or gardens outside a frost-based climate.',
 };
 
@@ -125,6 +127,7 @@ export const pricing = {
     'Free updates to this edition',
   ],
   tagLabel: 'One-time price',
+  photoAlt: 'Raised beds full of curly kale and cabbage ready to harvest in the fall',
   tagMeta: `USD · card via 2thx · ${REFUND_DAYS}-day refund`,
   compactMeta: 'one-time · USD',
   secure: 'Secure card payment by 2thx. Instant download.',
@@ -138,6 +141,7 @@ export const refund = {
 export const faq = {
   eyebrow: 'FAQ',
   title: 'Questions before you sow',
+  photoAlt: 'A garden trowel standing in fresh soil inside a wooden raised bed',
   items: [
     {
       q: 'Which growing zones does the calendar cover?',
