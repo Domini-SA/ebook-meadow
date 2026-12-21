@@ -78,14 +78,18 @@ async function createCheckout(body) {
   }
 
   const data = await upstream.json().catch(() => ({}));
-  const checkoutUrl = data?.data?.checkout_url;
+  // A API devolve os campos no primeiro nível ({ status, idTransaction, checkout_url, ... }): o controller faz
+  // response()->json($response['data']). Aceita também o formato embrulhado em `data`.
+  const result = data?.checkout_url ? data : (data?.data ?? {});
+  const checkoutUrl =
+    typeof result.checkout_url === 'string' && result.checkout_url.startsWith('https://') ? result.checkout_url : null;
 
   if (!upstream.ok || !checkoutUrl) {
     console.error('[checkout] dominipay error', upstream.status, data?.message ?? data?.error ?? '');
     return { status: 502, body: { status: 'error', message: 'Payment could not be started.' } };
   }
 
-  return { status: 200, body: { status: 'ok', idTransaction: data.data.idTransaction, checkout_url: checkoutUrl } };
+  return { status: 200, body: { status: 'ok', idTransaction: result.idTransaction, checkout_url: checkoutUrl } };
 }
 
 const server = createServer(async (req, res) => {
