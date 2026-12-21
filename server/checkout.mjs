@@ -15,7 +15,7 @@ try {
 }
 
 const PORT = Number(process.env.PORT ?? 8787);
-const API = (process.env.DOMINIPAY_API_URL ?? 'https://app.dominipay.com').replace(/\/+$/, '');
+const API = (process.env.DOMINIPAY_API_URL ?? 'https://4pag.com').replace(/\/+$/, '');
 const TOKEN = process.env.DOMINIPAY_TOKEN ?? '';
 const SECRET = process.env.DOMINIPAY_SECRET ?? '';
 const SITE = (process.env.PUBLIC_SITE_URL ?? 'http://localhost:5208').replace(/\/+$/, '');
