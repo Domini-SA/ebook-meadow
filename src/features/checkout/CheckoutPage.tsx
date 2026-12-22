@@ -14,7 +14,8 @@ type State = 'idle' | 'processing' | 'network' | 'unavailable' | 'invalid' | 'de
 
 /*
  * Checkout 2thx (06): à esquerda, no verde, o pedido; à direita, no claro, o pagamento. O cartão é digitado na
- * página hospedada da 2thx, então aqui ficam: inicial · processando (sem clique duplo) · erro de rede · pagamento indisponível · recusado
+ * página segura do provedor (Stripe), então aqui ficam:
+ * inicial · processando (sem clique duplo) · erro de rede · pagamento indisponível · recusado
  * (o provedor devolve para /checkout?payment=declined). Sucesso = /thanks?ref=…
  */
 export function CheckoutPage() {

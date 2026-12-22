@@ -169,9 +169,9 @@ export const pricing = {
   ],
   tagLabel: 'One-time price',
   photoAlt: 'Raised beds full of curly kale and cabbage ready to harvest in the fall',
-  tagMeta: `USD · card via 2thx · ${REFUND_DAYS}-day refund`,
+  tagMeta: `USD · card via Stripe · ${REFUND_DAYS}-day refund`,
   compactMeta: 'one-time · USD',
-  secure: 'Secure card payment by 2thx. Instant download.',
+  secure: 'Secure card payment by Stripe. Instant download.',
 };
 
 export const refund = {
@@ -234,7 +234,7 @@ export const footer = {
       { href: '/privacy', label: 'Privacy' },
     ],
   },
-  copyright: `© 2026 ${BRAND} · Prices in USD · Payments processed by 2thx. Card only.`,
+  copyright: `© 2026 ${BRAND} · Prices in USD · Payments processed by Stripe. Card only.`,
 };
 
 export const checkout = {
@@ -249,12 +249,12 @@ export const checkout = {
   subtotal: 'Subtotal',
   total: 'Total due today',
   title: 'Pay with card',
-  secureBadge: 'Secure checkout · 2thx',
-  body: 'You enter your card on the next page, a secure checkout hosted by 2thx. Your receipt and library link go to the email you type there.',
+  secureBadge: 'Secure checkout · Stripe',
+  body: 'You enter your card on the next page, a secure checkout with payments processed by Stripe. Your receipt and library link go to the email you type there.',
   pay: (total: string) => `Pay ${total}`,
   processing: 'Processing…',
   retry: (total: string) => `Try again · Pay ${total}`,
-  charge: (total: string) => `You'll be charged ${total} USD once. Powered by 2thx · `,
+  charge: (total: string) => `You'll be charged ${total} USD once. Powered by Stripe · `,
   terms: 'Terms',
   privacy: 'Privacy',
   footnote: `One-time payment. ${REFUND_DAYS}-day refund by email. Prices in USD.`,
@@ -321,7 +321,7 @@ export const access = {
   pending: {
     title: 'Your payment is being confirmed.',
     body: 'This usually takes under a minute. Your files will appear here on their own.',
-    checking: 'Checking with 2thx…',
+    checking: 'Checking with Stripe…',
   },
   library: {
     eyebrow: 'Your books',
@@ -376,7 +376,7 @@ export const legal: Record<string, LegalDoc> = {
       },
       {
         h: 'Payment',
-        p: 'Payments are processed by 2thx in US dollars, by card only. We never receive or store your card number.',
+        p: 'Payments are processed by Stripe in US dollars, by card only. We never receive or store your card number.',
       },
       {
         h: 'Planting advice',
@@ -392,7 +392,7 @@ export const legal: Record<string, LegalDoc> = {
     sections: [
       {
         h: 'What we collect',
-        p: 'Your email and your order, to deliver the files and send your receipt. Card details stay with our payment processor, 2thx.',
+        p: 'Your email and your order, to deliver the files and send your receipt. Card details stay with our payment processor, Stripe.',
       },
       {
         h: 'Cookies and analytics',

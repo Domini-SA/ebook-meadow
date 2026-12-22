@@ -83,7 +83,7 @@ Marcados `FICTÍCIO` em `src/shared/content.ts` e `src/shared/calendar.ts` (o 09
 **Autor em aberto:** o sitemap 04 prevê `#author`, mas o 06 não desenha a seção e o 09 deixa o autor pendente; o site não
 inventa um.
 
-## Pagamento (2thx · Dominipay / Stripe Connect) — mesmo molde do gta-vi
+## Pagamento (API 4pag / Stripe Connect) — mesmo molde do gta-vi
 
 1. `/checkout`: **Pay $…** → `POST /api/checkout` com `{ items: [slugs], ref }` (ref `MW-…`).
 2. `server/checkout.mjs` monta `{ token, secret, amount, method_pay: 'card', postback, return_url }`, chama
