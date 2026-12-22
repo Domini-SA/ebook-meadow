@@ -1,0 +1,222 @@
+{
+  "shelves": [
+    { "slug": "plan", "name": "Plan the year" },
+    { "slug": "grow", "name": "Grow food" },
+    { "slug": "small", "name": "Small spaces" },
+    { "slug": "soil", "name": "Soil & wildlife" }
+  ],
+  "titles": [
+    {
+      "slug": "planting-almanac",
+      "shelf": "plan",
+      "title": "The Meadow Planting Almanac",
+      "cover": ["The", "Meadow", "Planting", "Almanac"],
+      "eyebrow": "Planting calendar + guide",
+      "tone": "marigold",
+      "art": "sprout",
+      "price": 24,
+      "promise": "What to sow this month, in your zone: a plain-spoken guide with a printable planting calendar for USDA zones 3 to 10.",
+      "updated": "November 2026",
+      "chapters": [
+        ["Find your dates", "Last frost, first frost and what a zone does and doesn't tell you.", 22],
+        ["Reading the calendar", "Sow indoors, direct sow, transplant, harvest: how the windows work.", 26],
+        ["Spring, week by week", "The busy weeks, in an order that fits around a job.", 38],
+        ["Summer and the second sowing", "Keeping beds full when the spring crops come out.", 34],
+        ["Fall and winter", "Garlic, cover crops and closing the garden properly.", 24],
+        ["When the weather disagrees", "Moving a window by a week or two without losing the crop.", 16]
+      ],
+      "fit": [
+        "You are in your first or second year of growing",
+        "You always seem to sow a month late",
+        "You want the dates on the wall, not in an app"
+      ],
+      "skip": ["You grow commercially or in a heated greenhouse", "Your climate has no frost to plan around"],
+      "extras": [
+        { "id": "calendar", "name": "Planting calendar, zones 3 to 10", "meta": "PDF · 8 pages" },
+        { "id": "worksheets", "name": "Bed planner worksheets", "meta": "PDF · 6 pages" },
+        { "id": "frost", "name": "Frost-date finder", "meta": "PDF · 1 page" }
+      ]
+    },
+    {
+      "slug": "one-bed-all-year",
+      "shelf": "plan",
+      "title": "One Bed, All Year",
+      "cover": ["One Bed,", "All Year"],
+      "eyebrow": "4 × 8 ft, four seasons",
+      "tone": "green",
+      "art": "bed",
+      "price": 12.9,
+      "promise": "A full year of planting plans for a single 4 × 8 ft raised bed, with something to pick in most months.",
+      "updated": "October 2026",
+      "chapters": [
+        ["Build it once", "Size, depth, lumber and where the bed should sit.", 18],
+        ["The spring plan", "Greens, peas and roots, drawn square by square.", 24],
+        ["The summer plan", "Swapping cool crops for tomatoes, beans and basil.", 26],
+        ["The fall plan", "A second round of greens, and garlic for next year.", 20],
+        ["Rotation for one bed", "How to move families around when there is nowhere to move them.", 14]
+      ],
+      "fit": ["You have room for exactly one bed", "You like a drawn plan more than a list of tips"],
+      "skip": ["You already plan several beds a year", "You only grow in pots: see The Balcony Harvest"],
+      "extras": [{ "id": "plans", "name": "Printable bed plans", "meta": "PDF · 4 pages" }]
+    },
+    {
+      "slug": "seeds-under-lights",
+      "shelf": "grow",
+      "title": "Seeds Under Lights",
+      "cover": ["Seeds", "Under", "Lights"],
+      "eyebrow": "Start indoors",
+      "tone": "cream",
+      "art": "lamp",
+      "price": 11.9,
+      "promise": "Start sturdy seedlings on a shelf at home: light, water, timing and the week they move outside.",
+      "updated": "January 2026",
+      "chapters": [
+        ["The shelf", "A simple setup, and what is not worth buying.", 16],
+        ["Sowing day", "Mix, depth, moisture and labels you can still read in May.", 20],
+        ["The leggy weeks", "Why seedlings stretch, and how to stop it.", 18],
+        ["Potting on", "When to move up a size and how to handle the roots.", 14],
+        ["Hardening off", "Ten days from shelf to garden, written as a schedule.", 16]
+      ],
+      "fit": [
+        "You buy transplants every spring and want to grow your own",
+        "Your seedlings come up tall, pale and floppy"
+      ],
+      "skip": [
+        "You have no indoor space for a small shelf",
+        "You only grow crops that are sown straight into the ground"
+      ],
+      "extras": [{ "id": "log", "name": "Sowing log and labels", "meta": "PDF · 3 pages" }]
+    },
+    {
+      "slug": "the-patient-tomato",
+      "shelf": "grow",
+      "title": "The Patient Tomato",
+      "cover": ["The", "Patient", "Tomato"],
+      "eyebrow": "One crop, done well",
+      "tone": "terracotta",
+      "art": "tomato",
+      "price": 14.9,
+      "promise": "One crop from seed to last ripe fruit: choosing a type, staking, pruning, watering and fixing what goes wrong.",
+      "updated": "March 2026",
+      "chapters": [
+        ["Pick your plant", "Bush or vine, early or late, slicing or sauce.", 20],
+        ["Into the ground", "Deep planting, spacing and the first two weeks.", 18],
+        ["Stakes, cages and strings", "Three supports compared, with drawings.", 22],
+        ["Water and feeding", "A steady routine that helps prevent splitting.", 20],
+        ["What went wrong", "Yellow leaves, cracked skins and black bottoms, by symptom.", 26],
+        ["The last green ones", "Ripening indoors when frost is on the way.", 10]
+      ],
+      "fit": ["Tomatoes are the reason you garden", "Last year's plants took over and gave little back"],
+      "skip": ["You want a guide to the whole vegetable garden", "You need a commercial spray program"],
+      "extras": [{ "id": "symptoms", "name": "Symptom checker", "meta": "PDF · 2 pages" }]
+    },
+    {
+      "slug": "store-the-harvest",
+      "shelf": "grow",
+      "title": "Store the Harvest",
+      "cover": ["Store", "the", "Harvest"],
+      "eyebrow": "Cure, freeze, dry",
+      "tone": "marigold",
+      "art": "jar",
+      "price": 13.9,
+      "promise": "Keep what you grew: curing onions and squash, freezing greens and beans, drying herbs, and a pantry you can read at a glance.",
+      "updated": "August 2026",
+      "chapters": [
+        ["Pick it at the right time", "What stores well starts with when you harvest.", 16],
+        ["Curing and dry storage", "Onions, garlic, potatoes and winter squash.", 26],
+        ["The freezer", "Blanching times, packing flat and labels.", 28],
+        ["Drying herbs", "Air, oven and dehydrator, side by side.", 18],
+        ["Use it up", "A simple first-in, first-out pantry list.", 12]
+      ],
+      "fit": ["August gives you more than you can eat", "You have a freezer and a cool, dark corner"],
+      "skip": ["You are looking for canning recipes: this book does not cover canning"],
+      "extras": [{ "id": "chart", "name": "Storage chart for the pantry door", "meta": "PDF · 2 pages" }]
+    },
+    {
+      "slug": "the-balcony-harvest",
+      "shelf": "small",
+      "title": "The Balcony Harvest",
+      "cover": ["The", "Balcony", "Harvest"],
+      "eyebrow": "Pots, rails and wind",
+      "tone": "green",
+      "art": "pot",
+      "price": 11.9,
+      "promise": "Vegetables and herbs in containers: pot sizes that work, watering in summer, and plans for sunny and shady balconies.",
+      "updated": "April 2026",
+      "chapters": [
+        ["Read your balcony", "Hours of sun, wind, weight and the building's rules.", 16],
+        ["Pots and mix", "The sizes that work, crop by crop.", 22],
+        ["Sunny plans", "Tomatoes, peppers, beans and basil in six pots.", 24],
+        ["Shady plans", "Greens, mint and parsley where the sun is short.", 18],
+        ["Water in July", "Routines for hot weeks and for going away.", 16]
+      ],
+      "fit": ["You rent, or have no ground to dig", "You want food from a few pots, not a jungle"],
+      "skip": ["You have a yard and room for a raised bed", "You want ornamental container designs"],
+      "extras": [{ "id": "pots", "name": "Pot-size chart", "meta": "PDF · 1 page" }]
+    },
+    {
+      "slug": "the-windowsill-herb-book",
+      "shelf": "small",
+      "title": "The Windowsill Herb Book",
+      "cover": ["The", "Windowsill", "Herb Book"],
+      "eyebrow": "Eight herbs indoors",
+      "tone": "cream",
+      "art": "sprout",
+      "price": 8.9,
+      "promise": "Eight kitchen herbs that can live indoors, and how to cut them so they keep growing.",
+      "updated": "February 2026",
+      "chapters": [
+        ["Which window", "Light by direction, and what each one can grow.", 12],
+        ["Eight herbs, eight pages", "Basil, mint, chives, parsley, thyme, oregano, cilantro and sage.", 28],
+        ["Cut to grow", "Where to snip so the plant branches out.", 14],
+        ["Supermarket basil, rescued", "Splitting and repotting a crowded pot.", 10]
+      ],
+      "fit": ["You cook, and buy the same herbs every week", "A sunny windowsill is all the garden you have"],
+      "skip": ["You want medicinal herb advice", "You already keep an outdoor herb bed"],
+      "extras": [{ "id": "cards", "name": "Herb care cards", "meta": "PDF · 4 pages" }]
+    },
+    {
+      "slug": "compost-without-the-fuss",
+      "shelf": "soil",
+      "title": "Compost Without the Fuss",
+      "cover": ["Compost", "Without", "the Fuss"],
+      "eyebrow": "Scraps to soil",
+      "tone": "terracotta",
+      "art": "heap",
+      "price": 9.9,
+      "promise": "Turn kitchen scraps and leaves into soil with a bin, a heap or a worm box, without the smell.",
+      "updated": "September 2026",
+      "chapters": [
+        ["Bin, heap or worms", "Choose by space, time and how much you throw away.", 16],
+        ["Greens and browns", "One simple ratio, with examples from a real kitchen.", 18],
+        ["It smells", "Four common problems and what to add for each.", 16],
+        ["Ready or not", "How finished compost looks, and how much to spread.", 14]
+      ],
+      "fit": ["You throw away a bag of peelings a week", "Your last heap turned into a wet, cold pile"],
+      "skip": ["You need large-scale or farm composting", "Your building does not allow a bin"],
+      "extras": [{ "id": "chart", "name": "What goes in: fridge chart", "meta": "PDF · 1 page" }]
+    },
+    {
+      "slug": "a-meadow-for-bees",
+      "shelf": "soil",
+      "title": "A Meadow for Bees",
+      "cover": ["A", "Meadow", "for Bees"],
+      "eyebrow": "Flowers that feed",
+      "tone": "green",
+      "art": "flower",
+      "price": 12.9,
+      "promise": "Plant a small wildflower patch with something in bloom from spring to fall, in a border, a strip or a few pots.",
+      "updated": "May 2026",
+      "chapters": [
+        ["Who is visiting", "Bumblebees, solitary bees, butterflies and hoverflies.", 18],
+        ["Bloom from spring to fall", "Choosing plants so there is no hungry gap.", 26],
+        ["Sowing a small patch", "Clearing, sowing and the untidy first year.", 22],
+        ["Native first", "How to find plants that belong where you live.", 14],
+        ["One cut a year", "When to mow, and what to leave standing.", 12]
+      ],
+      "fit": ["You have a strip of lawn you would rather not mow", "You want flowers that do a job"],
+      "skip": ["You want to keep honeybees: this is not a beekeeping book", "You prefer a formal, clipped border"],
+      "extras": [{ "id": "bloom", "name": "Bloom calendar", "meta": "PDF · 2 pages" }]
+    }
+  ]
+}

@@ -1,7 +1,14 @@
-// Sessão simulada no navegador. Na versão real, o link mágico traz um token assinado e o servidor libera a biblioteca.
+// Sessão simulada no navegador. Na versão real, o link mágico traz um token assinado e o servidor libera a
+// biblioteca com os pedidos pagos daquele e-mail (o webhook do 2thx grava os pedidos).
+import { getTitle } from '@/shared/catalog';
+
 const KEY = 'ebookmeadow:access';
+const OWNED = 'ebookmeadow:owned';
 
 export type Session = { email: string; since: string };
+
+/** FICTÍCIO: títulos da biblioteca de demonstração. */
+export const DEMO_OWNED = ['planting-almanac', 'one-bed-all-year'];
 
 export function readSession(): Session | null {
   try {
@@ -27,3 +34,28 @@ export function clearSession() {
     // ignora
   }
 }
+
+/** Guarda os títulos de um pedido pago neste navegador (simulação do que o servidor faria). */
+export function rememberOwned(items: string[]) {
+  try {
+    const all = new Set([...readOwned(), ...items]);
+    window.localStorage.setItem(OWNED, JSON.stringify([...all]));
+  } catch {
+    // sem storage
+  }
+}
+
+export function readOwned(): string[] {
+  try {
+    const list = JSON.parse(window.localStorage.getItem(OWNED) ?? '[]') as unknown;
+    return Array.isArray(list) ? list.filter((s): s is string => typeof s === 'string' && Boolean(getTitle(s))) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Mais recentes primeiro. */
+export const libraryTitles = () => {
+  const owned = readOwned();
+  return (owned.length ? [...owned].reverse() : DEMO_OWNED).filter((s) => Boolean(getTitle(s)));
+};

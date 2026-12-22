@@ -1,7 +1,8 @@
-# Ebook Meadow — site (The Meadow Planting Almanac)
+# Ebook Meadow — loja de ebooks de jardinagem
 
-Landing page, checkout, biblioteca e páginas legais do infoproduto "The Meadow Planting Almanac": um ebook de horta
-caseira com calendário de plantio imprimível por zona USDA, planilhas de canteiro e um localizador de datas de geada.
+Loja com vários ebooks: estante com filtro, página por livro, carrinho, checkout de vários títulos, biblioteca e páginas
+legais. O destaque da home é "The Meadow Planting Almanac" (calendário de plantio por zona USDA, planilhas de canteiro e
+localizador de datas de geada).
 Direção visual **A — Potting Bench** (aprovada em 2026-11-09 no 05/09). Mesmo molde e stack do `ebook-oasis` e do
 `motor-page`. Fonte do design: as telas exportadas em `figma/` (capa, 01, 03, 04, 05, **06 Website Design**,
 **07 Design System**, 09).
@@ -26,21 +27,25 @@ React 19 · Vite 8 · TypeScript (strict) · Tailwind CSS v4 · **Framer Motion*
 
 ## Telas
 
-| Rota                             | Tela do Figma (06)              | Estados                                                                                                                                                                                     |
-| -------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                              | Home desktop 1440 / mobile 390  | herói "Sow on time." na bancada + etiqueta do mês · o que vem na caixa (ebook, calendário, canteiro, geada, cada um com etiqueta) · amostra do calendário com chips de zona · para quem é (estacas) · preço · reembolso · FAQ. Mobile: gaveta de menu e barra fixa de compra |
-| `/checkout`                      | Checkout 2thx — 7 estados       | inicial · processando (sem clique duplo) · erro de rede · recusado (`?payment=declined`) · sucesso = `/thanks`. No mobile o pedido vira "Show order · $24.00"                               |
-| `/thanks`                        | /thanks                         | `?ref=` → "You're all set." + nº do pedido + abrir biblioteca / baixar o PDF + etiqueta "Start this week" · sem `ref` → "We couldn’t find this order."                                     |
-| `/access`                        | /access + Biblioteca            | entrada pelo e-mail da compra (erro com ícone + texto, foco no campo) · link enviado (resposta neutra) · link expirado · pagamento em confirmação · biblioteca · arquivos sendo preparados · download falhou |
-| `/terms` `/privacy` `/refund`    | sitemap 04                      |                                                                                                                                                                                             |
-| qualquer outra                   | 404                             | "This bed is empty." + etiqueta "Nothing planted here", `noindex`                                                                                                                           |
+| Rota                          | Tela do Figma (06)             | Estados                                                                                                                                                                                                                                                                      |
+| ----------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                           | Home desktop 1440 / mobile 390 | herói "Sow on time." na bancada + etiqueta do mês · o que vem na caixa (ebook, calendário, canteiro, geada, cada um com etiqueta) · amostra do calendário com chips de zona · para quem é (estacas) · preço · reembolso · FAQ. Mobile: gaveta de menu e barra fixa de compra |
+| `/title/<slug>`               | —                              | capa, preço, página de amostra, sumário, arquivos incluídos, para quem é, outros títulos                                                                                                                                                                                     |
+| `/cart`                       | —                              | um exemplar por título, remover com "Undo" (8 s), total, sugestões · vazio. Fica 30 dias no navegador                                                                                                                                                                        |
+| `/checkout`                   | Checkout 2thx                  | carrinho vazio · inicial · processando · erro de rede · pagamento indisponível · carrinho inválido · recusado (`?payment=declined`) · sucesso = `/thanks`                                                                                                                    |
+| `/thanks`                     | /thanks                        | `?ref=` → "You're all set." + nº do pedido + abrir biblioteca / baixar o PDF + etiqueta "Start this week" · sem `ref` → "We couldn’t find this order."                                                                                                                       |
+| `/access`                     | /access + Biblioteca           | entrada pelo e-mail da compra (erro com ícone + texto, foco no campo) · link enviado (resposta neutra) · link expirado · pagamento em confirmação · biblioteca · arquivos sendo preparados · download falhou                                                                 |
+| `/terms` `/privacy` `/refund` | sitemap 04                     |                                                                                                                                                                                                                                                                              |
+| qualquer outra                | 404                            | "This bed is empty." + etiqueta "Nothing planted here", `noindex`                                                                                                                                                                                                            |
 
 URLs de demonstração: `/access?token=demo`, `/access?token=expired`, `/access?order=pending`, `/access?files=preparing`,
 `/access?download=fail`, `/thanks?ref=MW-DEMO`, `/checkout?payment=declined`.
 
 ## Onde mexer
 
-- Texto: `src/shared/content.ts` (todo o copy, preço, contato, arquivos da biblioteca, legais).
+- **Livros e preços: `src/content/catalog.json`.** O site e o servidor de pagamento leem o mesmo arquivo. Depois de mudar,
+  rode `python scripts/make-samples.py` (gera a amostra de cada livro) e publique de novo.
+- Texto: `src/shared/content.ts` (todo o copy, contato, legais).
 - Calendário de amostra: `src/shared/calendar.ts` (zonas 5–8, seis culturas, janelas por mês; com testes).
 - Tokens: `src/styles.css` (`@theme` copiado do 07: cores, Gloock/Figtree, escala de texto com `clamp` entre 390 e
   1440, raios, motion).
@@ -63,12 +68,14 @@ URLs de demonstração: `/access?token=demo`, `/access?token=expired`, `/access?
 
 Marcados `FICTÍCIO` em `src/shared/content.ts` e `src/shared/calendar.ts` (o 09 deixa tudo em aberto):
 
-- produto e título "The Meadow Planting Almanac", preço **US$24**, reembolso de 14 dias, e-mail `hello@ebookmeadow.com`,
-  160 páginas, tamanhos dos arquivos, data da compra de demonstração e textos legais;
+- os 9 títulos, com capítulos, páginas, arquivos e preços (US$ 8.90 a US$ 24.00), reembolso de 14 dias, e-mail `hello@ebookmeadow.com`,
+  e textos legais;
 - **culturas e datas do calendário** (zonas 5–8, alho em novembro na zona 7 etc.): exemplos de layout plausíveis. O 09
   pede revisão hortícola por zona antes de publicar;
-- os PDFs `public/samples/*.pdf` (o "Download the PDF" do `/thanks` e a página da zona 7 da biblioteca) são modelos de
+- os PDFs `public/samples/*.pdf` (a amostra de cada livro e a página da zona 7 da biblioteca) são modelos de
   uma página gerados por `scripts/make-samples.py`.
+- **Entrega dos arquivos: ainda não existe.** Os botões "Download" da biblioteca e do `/thanks` são simulados, o login por
+  e-mail também, e o `/api/webhook` só registra o aviso de pagamento. Precisa ficar pronto antes de vender de verdade.
 - **Foto PROVISÓRIA:** `public/img/bench.*` foi recortada da capa do Figma, onde é uma imagem **gerada por IA**. O livro
   que vinha impresso na foto foi apagado; o ebook por cima é HTML. O 09 pede para trocar por foto licenciada ou própria
   **antes de publicar**. Imagem decorativa (`alt=""`); o ebook tem alt descritivo.
@@ -78,19 +85,19 @@ inventa um.
 
 ## Pagamento (2thx · Dominipay / Stripe Connect) — mesmo molde do gta-vi
 
-1. `/checkout`: **Pay $24.00** → `POST /api/checkout` com `{ product: 'almanac', ref }` (ref `MW-…`).
+1. `/checkout`: **Pay $…** → `POST /api/checkout` com `{ items: [slugs], ref }` (ref `MW-…`).
 2. `server/checkout.mjs` monta `{ token, secret, amount, method_pay: 'card', postback, return_url }`, chama
    `POST {DOMINIPAY_API_URL}/api/wallet/deposit/payment` e devolve o `checkout_url`; o browser redireciona.
 3. O provedor devolve para `/thanks?ref=<pedido>`. `/api/webhook` hoje só registra o recebimento; liberar a biblioteca
    entra ali.
-4. Sem credenciais: `503 not_configured`, a tela mostra o erro de rede ("Nothing was charged") e nada é cobrado.
+4. Sem credenciais ou com o provedor recusando: `503`, a tela diz que o pagamento está pausado ("Nothing was charged") e o
+   carrinho fica salvo. O motivo exato fica no log do servidor.
 
-Preço autoritativo no servidor: `PRICES = { almanac: 24 }`. **Ao mudar `PRICE_NUMBER` em `content.ts`, atualize os dois.**
-Testado contra uma API Dominipay falsa local, pelo proxy do Vite: redirect com `return_url /thanks?ref=MW-…`,
-`amount: 24` mesmo com `amount`/`price` adulterados no body, produto inválido → 400, sem credenciais → 503 e a tela de
-erro de rede. A cobrança real ainda depende das credenciais no `.env`.
+O total é calculado no servidor, em centavos, a partir de `src/content/catalog.json`; preço enviado pelo browser é ignorado,
+título repetido conta uma vez e título desconhecido → 400. **`server/` precisa de `src/content/` ao lado** na publicação.
 
-Produção: `dist/` no nginx (`deploy/ebook-meadow.conf`) e `server/checkout.mjs` sob systemd/supervisor em :8787.
+Produção: `sitefactory/deploy-vps/deploy-vps.sh ebook-meadow ebookmeadow.com` num VPS novo (nginx, HTTPS e checkout).
+Manual: `dist/` no nginx (`deploy/ebook-meadow.conf`) e `node server/checkout.mjs` sob systemd em :8787.
 
 ## Diferenças conscientes em relação ao Figma
 

@@ -1,6 +1,8 @@
-# Gera os PDFs-modelo de public/samples (1 página, Helvetica, sem dependências).
+# Gera os PDFs-modelo de public/samples (1 página, Helvetica, sem dependências): um por título de catalog.json.
 # FICTÍCIO: trocar pelos arquivos reais do ebook antes de publicar. Rodar da raiz: python scripts/make-samples.py
+import json
 import os
+import textwrap
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public", "samples")
@@ -8,7 +10,7 @@ os.makedirs(OUT, exist_ok=True)
 
 
 def esc(s):
-    return s.replace("\\", "\\\\").replace("(", r"\(").replace(")", r"\)").replace("\u00b7", "-").replace("\u2013", "-")
+    return s.replace("\\", "\\\\").replace("(", r"\(").replace(")", r"\)").replace("\u00b7", "-").replace("\u2013", "-").replace("\u00d7", "x")
 
 
 def pdf(lines):
@@ -42,16 +44,6 @@ def pdf(lines):
 FOOT = [(0, "", "F1"), (9, "Placeholder file. The real edition replaces it before launch. Ebook Meadow - ebookmeadow.com", "F1")]
 
 files = {
-    "meadow-almanac-sample.pdf": [
-        (11, "PLANTING CALENDAR + GUIDE", "F1"),
-        (28, "The Meadow Planting Almanac", "F2"),
-        (0, "", "F1"),
-        (14, "What to sow, month by month, for your growing zone.", "F1"),
-        (0, "", "F1"),
-        (12, "Inside: the guide (PDF + EPUB), a printable planting calendar for zones 3 to 10,", "F1"),
-        (12, "bed planner worksheets with a rotation log, and a frost-date finder.", "F1"),
-    ]
-    + FOOT,
     "zone-7-calendar.pdf": [
         (11, "THE MEADOW PLANTING ALMANAC - PLANTING CALENDAR", "F1"),
         (24, "Zone 7 - Your year, at a glance", "F2"),
@@ -68,6 +60,19 @@ files = {
     ]
     + FOOT,
 }
+with open(os.path.join(ROOT, "src", "content", "catalog.json"), encoding="utf-8") as f:
+    catalog = json.load(f)
+for t in catalog["titles"]:
+    chapter, summary, _ = t["chapters"][0]
+    files[t["slug"] + ".pdf"] = (
+        [(11, t["eyebrow"].upper(), "F1"), (26, t["title"], "F2"), (0, "", "F1")]
+        + [(13, line, "F1") for line in textwrap.wrap(t["promise"], 68)]
+        + [(0, "", "F1"), (16, "Chapter 1: " + chapter, "F2")]
+        + [(12, line, "F1") for line in textwrap.wrap(summary, 76)]
+        + [(0, "", "F1"), (13, "In this book", "F2")]
+        + [(12, f"{i}. {c[0]}", "F1") for i, c in enumerate(t["chapters"], 1)]
+        + FOOT
+    )
 for name, lines in files.items():
     with open(os.path.join(OUT, name), "wb") as f:
         f.write(pdf(lines))

@@ -2,25 +2,13 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 
 import { useMonthTag } from '@/features/home/sections/Hero';
-import { access, DEMO_EMAIL, tag, type LibraryFile } from '@/shared/content';
-import {
-  Book,
-  Button,
-  ButtonLink,
-  CheckIcon,
-  cn,
-  container,
-  ErrorIcon,
-  Eyebrow,
-  Field,
-  FileIcon,
-  PlantTag,
-  Spinner,
-} from '@/shared/design-system';
-import { cascade, cascadeItem, duration, easing, libraryItem, libraryList } from '@/shared/motion/tokens';
+import { access, DEMO_EMAIL, tag } from '@/shared/content';
+import { Book, Button, ButtonLink, cn, container, Eyebrow, Field, PlantTag, Spinner } from '@/shared/design-system';
+import { cascade, cascadeItem, duration, easing } from '@/shared/motion/tokens';
 import { Link, navigate, useLocation } from '@/shared/router';
 
-import { clearSession, readSession, writeSession, type Session } from './session';
+import { TitleFiles } from './Files';
+import { clearSession, libraryTitles, readSession, writeSession, type Session } from './session';
 
 type View = 'signIn' | 'sent' | 'expired' | 'pending' | 'library';
 
@@ -204,9 +192,6 @@ function Pending() {
   );
 }
 
-/** Os dois primeiros arquivos levam o nome da pessoa no PDF: são os que ficam "Preparing" (06). */
-const PREPARED = new Set(['almanac-pdf', 'calendar']);
-
 function Library({
   session,
   onSignOut,
@@ -249,7 +234,7 @@ function Library({
         <div>
           <motion.div variants={cascade} initial="hidden" animate="shown">
             <motion.div variants={cascadeItem}>
-              <Eyebrow light>{access.library.order}</Eyebrow>
+              <Eyebrow light>{access.library.eyebrow}</Eyebrow>
             </motion.div>
             <motion.h1 variants={cascadeItem} className="mt-3 display text-h1 text-bg">
               {access.library.title}
@@ -275,13 +260,9 @@ function Library({
             )}
           </AnimatePresence>
 
-          <motion.ul variants={libraryList} initial="hidden" animate="shown" className="mt-6 flex flex-col gap-3">
-            {access.library.files.map((f) => (
-              <motion.li key={f.id} variants={libraryItem}>
-                <FileRow file={f} preparing={preparing && PREPARED.has(f.id)} fail={fail} />
-              </motion.li>
-            ))}
-          </motion.ul>
+          <div className="mt-8">
+            <TitleFiles slugs={libraryTitles()} preparing={preparing} fail={fail} />
+          </div>
         </div>
 
         <aside
@@ -299,77 +280,5 @@ function Library({
         </aside>
       </div>
     </main>
-  );
-}
-
-type Status = 'idle' | 'starting' | 'done' | 'failed';
-
-/** Library file (07): pronto (Download) ou preparando (barra + "Preparing"). O botão volta sozinho, sem recarregar. */
-function FileRow({ file, preparing, fail }: { file: LibraryFile; preparing: boolean; fail: boolean }) {
-  const [status, setStatus] = useState<Status>('idle');
-  const run = () => {
-    if (status === 'starting') return;
-    setStatus('starting');
-    window.setTimeout(() => setStatus(fail ? 'failed' : 'done'), 1000);
-  };
-  const label = {
-    idle: access.library.download,
-    starting: access.library.starting,
-    done: access.library.done,
-    failed: access.library.retry,
-  }[status];
-
-  return (
-    <div className="rounded-lg border border-border bg-surface-light p-4 md:p-5">
-      <div className="flex flex-wrap items-center gap-4">
-        <span
-          aria-hidden
-          className={cn(
-            'inline-flex size-14 shrink-0 items-center justify-center rounded-md',
-            preparing ? 'bg-disabled text-disabled-ink' : 'bg-bg text-ink-inverse',
-          )}
-        >
-          <FileIcon className="size-6" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <h3 className="text-h4 font-bold">{file.name}</h3>
-          <p className="text-body-s text-muted">{preparing ? access.library.preparingMeta : file.meta}</p>
-          {preparing && (
-            <span aria-hidden className="mt-2 block h-1 w-full overflow-hidden rounded-pill bg-border">
-              <motion.span
-                className="block h-full w-1/2 rounded-pill bg-bg"
-                initial={{ width: '15%' }}
-                animate={{ width: '85%' }}
-                transition={{ duration: 6, ease: 'linear' }}
-              />
-            </span>
-          )}
-        </div>
-        {preparing ? (
-          <p className="flex items-center gap-2 text-body-m text-muted">
-            <Spinner />
-            {access.library.preparing}
-          </p>
-        ) : (
-          <Button
-            variant="dark"
-            size="sm"
-            onClick={run}
-            loading={status === 'starting'}
-            aria-label={`${access.library.downloadA11y(file.name, file.meta)}${status !== 'idle' ? ` — ${label}` : ''}`}
-            className={cn('w-full min-w-[9rem] sm:w-auto', status === 'failed' && 'bg-error hover:bg-error')}
-          >
-            {status === 'done' && <CheckIcon className="size-4" />}
-            {status === 'failed' && <ErrorIcon className="size-4" />}
-            {label}
-          </Button>
-        )}
-      </div>
-      {status === 'failed' && (
-        <p role="alert" className="mt-3 text-body-s text-error">
-          {access.library.failNote}
-        </p>
-      )}
-    </div>
   );
 }

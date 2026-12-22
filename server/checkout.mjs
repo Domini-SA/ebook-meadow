@@ -5,6 +5,7 @@
 // Rodar: npm run checkout   (lê o .env da raiz, se existir)
 // Sem as credenciais o endpoint responde 503 e nada é cobrado.
 
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 
 // Node ≥ 20.12: carrega o .env sem dependência extra. Sem arquivo, segue com o ambiente do processo.
@@ -20,8 +21,11 @@ const TOKEN = process.env.DOMINIPAY_TOKEN ?? '';
 const SECRET = process.env.DOMINIPAY_SECRET ?? '';
 const SITE = (process.env.PUBLIC_SITE_URL ?? 'http://localhost:5208').replace(/\/+$/, '');
 
-// Preço autoritativo: o valor enviado pelo cliente é ignorado. Manter em sincronia com PRICE em src/shared/content.ts.
-const PRICES = { almanac: 24 };
+// Preço autoritativo: vem do mesmo catálogo que o site lê (src/content/catalog.json); o valor enviado pelo
+// cliente é ignorado. O browser manda só a lista de títulos; o servidor valida e soma.
+const CATALOG = JSON.parse(readFileSync(new URL('../src/content/catalog.json', import.meta.url), 'utf8'));
+const PRICES = Object.fromEntries(CATALOG.titles.map((t) => [t.slug, t.price]));
+const MAX_ITEMS = 50;
 
 const send = (res, status, body) => {
   res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
@@ -46,12 +50,15 @@ const readJson = (req) =>
   });
 
 async function createCheckout(body) {
-  const product = String(body.product ?? '');
   const ref = String(body.ref ?? '').slice(0, 64);
+  // Quantidade sempre 1 por título (arquivo digital): duplicados contam uma vez.
+  const items = Array.isArray(body.items) ? [...new Set(body.items.map(String))] : [];
 
-  if (!(product in PRICES)) {
+  if (!items.length || items.length > MAX_ITEMS || !items.every((s) => Object.hasOwn(PRICES, s))) {
     return { status: 400, body: { status: 'error', message: 'Invalid order.' } };
   }
+  // Soma em centavos: ponto flutuante transformaria 12.90 + 11.90 em 24.800000000000001.
+  const amount = items.reduce((sum, s) => sum + Math.round(PRICES[s] * 100), 0) / 100;
   if (!TOKEN || !SECRET) {
     return { status: 503, body: { status: 'error', code: 'not_configured', message: 'Checkout is not configured.' } };
   }
@@ -59,7 +66,7 @@ async function createCheckout(body) {
   const payload = {
     token: TOKEN,
     secret: SECRET,
-    amount: PRICES[product],
+    amount,
     method_pay: 'card',
     postback: `${SITE}/api/webhook`,
     return_url: `${SITE}/thanks?ref=${encodeURIComponent(ref)}`,
@@ -73,8 +80,13 @@ async function createCheckout(body) {
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(15_000),
     });
-  } catch {
-    return { status: 502, body: { status: 'error', message: 'Payment provider unavailable.' } };
+  } catch (err) {
+    console.error('[checkout] provedor inalcançável', API, err?.cause?.code ?? err?.name ?? err);
+    // 503, não 502: o Cloudflare troca a resposta 502/504 da origem pela página de erro dele e o corpo se perde.
+    return {
+      status: 503,
+      body: { status: 'error', code: 'provider_unreachable', message: 'Payment provider unavailable.' },
+    };
   }
 
   const data = await upstream.json().catch(() => ({}));
@@ -85,8 +97,22 @@ async function createCheckout(body) {
     typeof result.checkout_url === 'string' && result.checkout_url.startsWith('https://') ? result.checkout_url : null;
 
   if (!upstream.ok || !checkoutUrl) {
-    console.error('[checkout] dominipay error', upstream.status, data?.message ?? data?.error ?? '');
-    return { status: 502, body: { status: 'error', message: 'Payment could not be started.' } };
+    // O motivo exato (chave errada, IP fora da allowlist, cartão não liberado, limite de valor) fica só no log:
+    // journalctl -u site-checkout. Para o browser vai só o status do provedor, sem a mensagem.
+    console.error(
+      '[checkout] provedor recusou',
+      upstream.status,
+      JSON.stringify(data?.errors ?? data?.message ?? data?.error ?? data).slice(0, 500),
+    );
+    return {
+      status: 503,
+      body: {
+        status: 'error',
+        code: 'provider_error',
+        provider_status: upstream.status,
+        message: 'Payment could not be started.',
+      },
+    };
   }
 
   return { status: 200, body: { status: 'ok', idTransaction: result.idTransaction, checkout_url: checkoutUrl } };

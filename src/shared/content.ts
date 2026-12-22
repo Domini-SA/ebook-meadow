@@ -2,48 +2,88 @@
  * Todo o texto do site (en-US). Valores marcados FICTÍCIO substituem os marcadores HIPÓTESE / PROPOSTO /
  * A DEFINIR do Figma (01, 03, 09). Dados do calendário de amostra: src/shared/calendar.ts.
  */
+import { ALMANAC, money } from './catalog';
 
-/** FICTÍCIO: título proposto (09, item 2). */
-export const PRODUCT = 'The Meadow Planting Almanac';
+/** O livro de destaque da home. Títulos, preços e capítulos de toda a loja: src/content/catalog.json. */
+export const PRODUCT = ALMANAC.title;
 export const BRAND = 'Ebook Meadow';
 export const DOMAIN = 'ebookmeadow.com';
-/** FICTÍCIO: preço proposto (09, item 3). Manter em sincronia com PRICES em server/checkout.mjs. */
-export const PRICE_NUMBER = 24;
-export const PRICE = `$${PRICE_NUMBER}`;
-export const PRICE_CENTS = `$${PRICE_NUMBER.toFixed(2)}`;
-export const PRICE_A11Y = `${PRICE_NUMBER} US dollars`;
+/** Preço do Almanac (o servidor cobra pelo mesmo catalog.json). */
+export const PRICE = money(ALMANAC.price);
 /** FICTÍCIO: reembolso proposto (09, item 5). */
 export const REFUND_DAYS = 14;
 /** FICTÍCIO: e-mail de contato (06, rodapé). */
 export const CONTACT = 'hello@ebookmeadow.com';
 /** FICTÍCIO: e-mail das telas de demonstração. */
 export const DEMO_EMAIL = 'maria@example.com';
-/** FICTÍCIO: volume do ebook (01: "volume de páginas A DEFINIR"). */
-export const PAGES = 160;
+export const PAGES = ALMANAC.pages;
 export const ZONES_RANGE = '3 to 10';
 
-export const ctaLabel = `Get the ebook · ${PRICE}`;
+export const ctaLabel = `Add the Almanac · ${PRICE}`;
 export const ctaMeta = `One payment by card. ${REFUND_DAYS}-day refund.`;
 
 export const nav = {
   skip: 'Skip to content',
   brand: BRAND,
   links: [
-    { href: '#inside', label: "What's inside" },
+    { href: '#books', label: 'Books' },
+    { href: '#inside', label: 'The Almanac' },
     { href: '#calendar', label: 'Calendar' },
-    { href: '#sample', label: 'Sample' },
     { href: '#faq', label: 'FAQ' },
   ],
   library: { href: '/access', label: 'My library' },
-  buy: `Buy · ${PRICE}`,
+  cart: (n: number) => `Cart (${n})`,
+  cartA11y: (n: number) => `Cart, ${n} ${n === 1 ? 'book' : 'books'}`,
+  browse: 'Browse the books',
   menu: 'Open menu',
   close: 'Close menu',
 };
 
-export const book = {
-  eyebrow: 'Planting calendar + guide',
-  title: ['The', 'Meadow', 'Planting', 'Almanac'],
-  alt: `${PRODUCT}, ebook cover`,
+export const shop = {
+  eyebrow: 'The shelf',
+  title: 'Pick your next season',
+  body: 'Short, practical gardening ebooks. Buy one or several, pay once, and keep every file.',
+  filter: 'Filter by subject',
+  all: 'All books',
+  count: (n: number) => `${n} ${n === 1 ? 'book' : 'books'} shown`,
+  pages: (n: number) => `${n} pages`,
+  add: 'Add to cart',
+  addA11y: (title: string) => `Add to cart: ${title}`,
+  inCart: 'In your cart',
+  inCartA11y: (title: string) => `${title} is in your cart. View cart`,
+  added: (title: string) => `${title} added.`,
+  viewCart: (n: number) => `View cart (${n})`,
+};
+
+export const product = {
+  back: '← All books',
+  meta: (pages: number) => `USD, one-time · ${pages} pages · PDF + EPUB`,
+  sample: 'Free sample page',
+  note: `Instant download after payment. ${REFUND_DAYS}-day refund by email.`,
+  chapters: "What's inside",
+  files: 'Files you get',
+  updated: (when: string) => `This edition: ${when}. Updates to it are free.`,
+  fitLabel: 'Who this book is for',
+  fit: 'Good for you if',
+  skip: 'Skip it if',
+  more: 'More from the shelf',
+};
+
+export const cartPage = {
+  title: 'Your cart',
+  empty: 'Nothing here yet. Pick a book and it will wait in this cart for 30 days.',
+  browse: 'Browse the books',
+  format: 'Ebook · PDF + EPUB',
+  remove: 'Remove',
+  removeA11y: (title: string) => `Remove ${title}`,
+  removed: (title: string) => `${title} removed.`,
+  undo: 'Undo',
+  keep: '← Keep browsing',
+  summary: 'Order summary',
+  count: (n: number) => `${n} ${n === 1 ? 'book' : 'books'}`,
+  checkout: 'Go to checkout',
+  note: `Prices in USD. One payment by card, ${REFUND_DAYS}-day refund.`,
+  also: 'Goes well with these',
 };
 
 export const tag = {
@@ -56,13 +96,14 @@ export const tag = {
 
 export const hero = {
   title: ['Sow', 'on time.'],
-  body: 'Know what to sow this month, in your zone. A plain-spoken ebook with a printable planting calendar.',
+  body: 'Know what to sow this month, in your zone. The Almanac pairs a plain-spoken guide with a printable planting calendar, and there is a whole shelf of garden books beside it.',
+  browse: 'Browse all books',
   benchAlt: '',
 };
 
 export const inside = {
-  eyebrow: "What's inside",
-  title: 'What comes in the box',
+  eyebrow: 'Our main guide',
+  title: 'What comes with the Almanac',
   body: 'Four things on the bench: one guide to read in an evening, three pages to print and pin by the back door.',
   items: [
     { meta: `PDF + EPUB · ${PAGES} pages`, name: PRODUCT },
@@ -118,7 +159,7 @@ export const forYou = {
 
 export const pricing = {
   eyebrow: 'Price',
-  title: ['One price.', 'Everything in the box.'],
+  title: ['The Almanac.', 'Everything in the box.'],
   items: [
     `${PRODUCT}, PDF + EPUB`,
     `Printable planting calendar, zones ${ZONES_RANGE}`,
@@ -135,7 +176,7 @@ export const pricing = {
 
 export const refund = {
   title: `${REFUND_DAYS}-day refund. No forms.`,
-  body: `If the guide isn't useful, email ${CONTACT} within ${REFUND_DAYS} days of purchase and we refund the full ${PRICE} to your card. Nothing to send back.`,
+  body: `If a book isn't useful, email ${CONTACT} within ${REFUND_DAYS} days of purchase and we refund what you paid for it to your card. Nothing to send back.`,
 };
 
 export const faq = {
@@ -145,15 +186,19 @@ export const faq = {
   items: [
     {
       q: 'Which growing zones does the calendar cover?',
-      a: `USDA zones ${ZONES_RANGE}, one page per zone. If you garden outside the US, the guide shows how to match your last-frost date to the nearest zone.`,
+      a: `The Almanac covers USDA zones ${ZONES_RANGE}, one page per zone. If you garden outside the US, the guide shows how to match your last-frost date to the nearest zone.`,
     },
     {
       q: 'What format are the files?',
-      a: 'The guide comes as a PDF and an EPUB. The calendar, bed planner and frost-date finder are print-ready PDFs sized for US Letter and A4.',
+      a: 'Every book comes as a PDF and an EPUB. The extras, such as calendars, plans and charts, are print-ready PDFs sized for US Letter and A4.',
     },
     {
       q: 'Do I need a big garden?',
-      a: 'No. The plans are built around one 4 × 8 ft raised bed, and the calendar works just as well for pots on a balcony.',
+      a: 'No. Most plans are built around one 4 × 8 ft raised bed, and The Balcony Harvest and The Windowsill Herb Book need no ground at all.',
+    },
+    {
+      q: 'Can I buy more than one book at once?',
+      a: 'Yes. Add as many as you like to the cart and pay for them together in one card payment.',
     },
     {
       q: 'How do I get the files after paying?',
@@ -161,22 +206,22 @@ export const faq = {
     },
     {
       q: 'Can I get a refund?',
-      a: `Yes. Email ${CONTACT} within ${REFUND_DAYS} days of purchase and we refund the full ${PRICE}. Nothing to send back.`,
+      a: `Yes. Email ${CONTACT} within ${REFUND_DAYS} days of purchase and we refund what you paid. You can return one book from an order and keep the others.`,
     },
   ],
 };
 
 export const stickyBar = {
-  meta: 'one-time · USD',
-  refund: `${REFUND_DAYS}-day refund`,
-  cta: 'Get the ebook',
+  meta: 'USD',
 };
 
 export const footer = {
-  tagline: 'A planting calendar and a plain-spoken guide for home gardens.',
+  tagline: 'Plain-spoken ebooks for home gardens.',
   shop: {
     title: 'Shop',
     links: [
+      { href: '/#books', label: 'All books' },
+      { href: '/cart', label: 'Cart' },
       { href: '/access', label: 'My library' },
       { href: '/refund', label: 'Refund policy' },
     ],
@@ -193,19 +238,23 @@ export const footer = {
 };
 
 export const checkout = {
-  back: `← Back to ${BRAND}`,
+  back: '← Back to cart',
   summaryToggle: 'Show order',
-  itemSub: 'Ebook + printable planting calendar',
-  itemMeta: 'Instant download · PDF + EPUB',
+  itemMeta: 'Ebook · PDF + EPUB',
+  empty: {
+    title: 'Your cart is empty.',
+    body: 'Add a book first, then come back here to pay.',
+    cta: 'Browse the books',
+  },
   subtotal: 'Subtotal',
   total: 'Total due today',
   title: 'Pay with card',
   secureBadge: 'Secure checkout · 2thx',
   body: 'You enter your card on the next page, a secure checkout hosted by 2thx. Your receipt and library link go to the email you type there.',
-  pay: `Pay ${PRICE_CENTS}`,
+  pay: (total: string) => `Pay ${total}`,
   processing: 'Processing…',
-  retry: `Try again · Pay ${PRICE_CENTS}`,
-  charge: `You'll be charged ${PRICE_CENTS} USD once. Powered by 2thx · `,
+  retry: (total: string) => `Try again · Pay ${total}`,
+  charge: (total: string) => `You'll be charged ${total} USD once. Powered by 2thx · `,
   terms: 'Terms',
   privacy: 'Privacy',
   footnote: `One-time payment. ${REFUND_DAYS}-day refund by email. Prices in USD.`,
@@ -217,14 +266,22 @@ export const checkout = {
     title: 'We could not reach the payment network.',
     body: 'Nothing was charged. Check your connection and try again.',
   },
+  unavailable: {
+    title: 'Card payments are paused right now.',
+    body: `Nothing was charged and your cart is saved. Try again in a few minutes, or write to ${CONTACT}.`,
+  },
+  invalid: {
+    title: 'Something in your cart has changed.',
+    body: 'Nothing was charged. Go back to the cart, check your books and try again.',
+  },
 };
 
 export const thanks = {
-  eyebrow: `Order confirmed · ${PRICE_CENTS} USD`,
+  eyebrow: (total?: string) => (total ? `Order confirmed · ${total} USD` : 'Order confirmed'),
   title: ["You're", 'all set.'],
   body: 'Your receipt is on its way to the email you used at checkout. Your files are ready in your library, and the same link is in the email.',
   cta: 'Open my library',
-  download: 'Download the PDF',
+  yours: 'Your files',
   note: `Come back any time at ${DOMAIN}/access with this email.`,
   order: (id: string) => `Order ${id}`,
   none: {
@@ -234,8 +291,6 @@ export const thanks = {
     cta: 'Back to home',
   },
 };
-
-export type LibraryFile = { name: string; meta: string; id: string };
 
 export const access = {
   eyebrow: 'Your library',
@@ -249,7 +304,7 @@ export const access = {
     submit: 'Email me a sign-in link',
     sending: 'Sending…',
     help: `Bought with a different email? Write to ${CONTACT} and we’ll find your order.`,
-    notYet: 'Haven’t bought it yet? See the ebook →',
+    notYet: 'Haven’t bought one yet? See the books →',
     asideNote: 'Your garden files, any time. Downloads never expire.',
   },
   sent: {
@@ -269,12 +324,12 @@ export const access = {
     checking: 'Checking with 2thx…',
   },
   library: {
-    order: `Order · Nov 9, 2026 · ${PRICE_CENTS} USD`, // FICTÍCIO: data da compra de demonstração
+    eyebrow: 'Your books',
     title: 'Your library',
-    body: 'Everything from your order. Downloads never expire, and updates to this edition land here.',
+    body: 'Everything from your orders. Downloads never expire, and updates to each edition land here.',
     preparingBody:
       'We’re adding your name to the PDF. This page updates by itself; you can also leave and come back from the email link.',
-    preparingNote: 'Preparing 2 files · usually under a minute',
+    preparingNote: 'Preparing your PDFs · usually under a minute',
     signOut: 'Sign out',
     download: 'Download',
     downloadA11y: (name: string, meta: string) => `Download ${name}, ${meta}`,
@@ -284,15 +339,8 @@ export const access = {
     preparing: 'Preparing',
     preparingMeta: 'Adding your name to the PDF… usually under a minute',
     failNote: `The download didn’t start. Check your connection and try again, or write to ${CONTACT}.`,
-    files: [
-      { id: 'almanac-pdf', name: PRODUCT, meta: `PDF · ${PAGES} pages · 18 MB` },
-      { id: 'almanac-epub', name: PRODUCT, meta: 'EPUB · for e-readers · 6 MB' },
-      { id: 'calendar', name: `Planting calendar, zones ${ZONES_RANGE}`, meta: 'PDF · 8 pages · 4 MB' },
-      { id: 'worksheets', name: 'Bed planner worksheets', meta: 'PDF · 6 pages · 2 MB' },
-      { id: 'frost', name: 'Frost-date finder', meta: 'PDF · 1 page · 1 MB' },
-    ] satisfies LibraryFile[],
     asideEyebrow: 'This month in your zone',
-    asideBody: `Your calendar has a page for every zone from ${ZONES_RANGE}. Not sure of yours? Start with the frost-date finder.`,
+    asideBody: `The Almanac calendar has a page for every zone from ${ZONES_RANGE}. Not sure of yours? Start with the frost-date finder.`,
     asideCta: 'Open the Zone 7 page',
   },
 };
@@ -320,7 +368,7 @@ export const legal: Record<string, LegalDoc> = {
     sections: [
       {
         h: 'What you are buying',
-        p: `${PRODUCT} is a digital product: a guide (PDF and EPUB), a printable planting calendar, bed planner worksheets and a frost-date finder, delivered through your online library for a one-time ${PRICE} (USD).`,
+        p: 'Our books are digital products: each one is a PDF and an EPUB, plus the printable extras listed on its page, delivered through your online library. You pay once, in USD, the price shown for each book at checkout.',
       },
       {
         h: 'Your license',
@@ -364,7 +412,7 @@ export const legal: Record<string, LegalDoc> = {
       },
       {
         h: 'What happens next',
-        p: `We refund the full ${PRICE} to the same card. Banks usually show it within 5 to 10 business days. Nothing to send back.`,
+        p: `We refund what you paid for the book to the same card. Banks usually show it within 5 to 10 business days. Nothing to send back.`,
       },
     ],
   },

@@ -1,9 +1,10 @@
 import kaleImg from '@/assets/photos/kale-harvest.jpg';
 import raisedBedImg from '@/assets/photos/raised-bed.jpg';
 import trowelImg from '@/assets/photos/trowel-bed.jpg';
+import { ALMANAC } from '@/shared/catalog';
 import { ctaLabel, faq, forYou, pricing, refund } from '@/shared/content';
 import {
-  ButtonLink,
+  AddToCart,
   CheckIcon,
   cn,
   container,
@@ -126,9 +127,7 @@ export function Pricing() {
             className="mb-5 aspect-[3/2] w-full rounded-lg object-cover"
           />
           <PriceTag />
-          <ButtonLink href="/checkout" className="mt-5 w-full">
-            {ctaLabel}
-          </ButtonLink>
+          <AddToCart title={ALMANAC} label={ctaLabel} inCartVariant="secondary" className="mt-5 w-full" />
           <p className="mt-3 text-center text-body-s text-muted-inverse">{pricing.secure}</p>
         </Reveal>
       </div>

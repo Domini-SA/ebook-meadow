@@ -1,17 +1,20 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useState } from 'react';
 
-import { PRICE, stickyBar } from '@/shared/content';
-import { ButtonLink } from '@/shared/design-system';
+import { money, type Title } from '@/shared/catalog';
+import { stickyBar } from '@/shared/content';
+import { AddToCart } from '@/shared/design-system';
 import { duration, easing } from '@/shared/motion/tokens';
 
 /*
- * Sticky buy bar (07): 80 px + área segura. Aparece quando o CTA do herói sai da tela e some sobre o bloco de
- * preço e o rodapé. Entra subindo 80 px em 240 ms; com reduced motion aparece no lugar.
+ * Sticky buy bar (07): 80 px + área segura. Aparece quando nenhum dos alvos de `watch` (CTA principal, preço, rodapé)
+ * está na tela. Entra subindo 80 px em 240 ms; com reduced motion aparece no lugar. `watch` separado por vírgula na
+ * dependência: o array é recriado a cada render.
  */
-export function StickyBuyBar() {
+export function StickyBuyBar({ title, watch }: { title: Title; watch: string[] }) {
   const [show, setShow] = useState(false);
   const reduce = useReducedMotion();
+  const targets = watch.join(',');
 
   useEffect(() => {
     const visible = new Map<Element, boolean>();
@@ -19,14 +22,12 @@ export function StickyBuyBar() {
       entries.forEach((e) => visible.set(e.target, e.isIntersecting));
       setShow(![...visible.values()].some(Boolean));
     });
-    ['#hero-cta', '#price', 'footer'].forEach((sel) =>
-      document.querySelectorAll(sel).forEach((el) => {
-        visible.set(el, true);
-        io.observe(el);
-      }),
-    );
+    document.querySelectorAll(targets).forEach((el) => {
+      visible.set(el, true);
+      io.observe(el);
+    });
     return () => io.disconnect();
-  }, []);
+  }, [targets]);
 
   return (
     <AnimatePresence>
@@ -39,14 +40,12 @@ export function StickyBuyBar() {
           transition={{ duration: duration.base, ease: easing.standard }}
         >
           <div className="flex min-h-20 items-center justify-between gap-4 px-5 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-            <p className="leading-tight">
-              <span className="display text-price-s text-primary">{PRICE}</span>{' '}
+            <p className="min-w-0 leading-tight">
+              <span className="display text-price-s text-primary">{money(title.price)}</span>{' '}
               <span className="text-body-s text-muted-inverse">{stickyBar.meta}</span>
-              <span className="block text-body-s text-muted-inverse">{stickyBar.refund}</span>
+              <span className="block truncate text-body-s text-muted-inverse">{title.title}</span>
             </p>
-            <ButtonLink href="/checkout" className="min-h-12 px-6">
-              {stickyBar.cta}
-            </ButtonLink>
+            <AddToCart title={title} inCartVariant="secondary" className="min-h-12 shrink-0 px-5" />
           </div>
         </motion.div>
       )}

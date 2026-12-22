@@ -1,26 +1,43 @@
+import { describe, expect, it, vi } from 'vitest';
+
 import { newOrderRef, startCheckout } from './api';
 
-const reply = (status: number, body: unknown) =>
+const replyWith = (status: number, body: unknown) =>
   (async () => new Response(JSON.stringify(body), { status })) as unknown as typeof fetch;
 
-describe('checkout hospedado', () => {
-  it('gera a referência do pedido', () => {
-    expect(newOrderRef(0, 0)).toBe('MW-0-100');
-    expect(newOrderRef(1_000_000, 0.999)).toMatch(/^MW-LFLS-999$/);
-  });
-
-  it('manda só produto e referência e devolve a checkout_url', async () => {
-    let sent: RequestInit | undefined;
-    const fetcher = (async (_url: string, init?: RequestInit) => {
-      sent = init;
-      return new Response(JSON.stringify({ status: 'ok', checkout_url: 'https://pay.example/x' }), { status: 200 });
+describe('motivo da falha', () => {
+  it('sem credenciais ou provedor recusando ≠ sem conexão ≠ pedido inválido', async () => {
+    const items = ['x'];
+    const offline = (async () => {
+      throw new TypeError('Failed to fetch');
     }) as unknown as typeof fetch;
-    await expect(startCheckout('MW-1', fetcher)).resolves.toBe('https://pay.example/x');
-    expect(JSON.parse(String(sent?.body))).toEqual({ product: 'almanac', ref: 'MW-1' });
+    await expect(startCheckout('MW-1', items, replyWith(503, { code: 'provider_error' }))).rejects.toMatchObject({
+      reason: 'unavailable',
+    });
+    await expect(startCheckout('MW-1', items, replyWith(400, {}))).rejects.toMatchObject({ reason: 'invalid' });
+    await expect(startCheckout('MW-1', items, offline)).rejects.toMatchObject({ reason: 'network' });
+  });
+});
+
+describe('checkout api', () => {
+  it('gera a referência do pedido com o prefixo MW-', () => {
+    expect(newOrderRef(1_700_000_000_000, 0.5)).toMatch(/^MW-[0-9A-Z]+-\d{3}$/);
   });
 
-  it('falha sem credenciais (503) ou sem checkout_url', async () => {
-    await expect(startCheckout('MW-1', reply(503, { code: 'not_configured', message: 'x' }))).rejects.toThrow();
-    await expect(startCheckout('MW-1', reply(200, { status: 'ok' }))).rejects.toThrow();
+  it('manda só os títulos e a referência (nunca o preço) e devolve o checkout_url', async () => {
+    const fetcher = vi.fn(async () => new Response(JSON.stringify({ checkout_url: 'https://pay.test/x' })));
+    const url = await startCheckout(
+      'MW-1',
+      ['planting-almanac', 'one-bed-all-year'],
+      fetcher as unknown as typeof fetch,
+    );
+    expect(url).toBe('https://pay.test/x');
+    const body = JSON.parse((fetcher.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body).toEqual({ items: ['planting-almanac', 'one-bed-all-year'], ref: 'MW-1' });
+  });
+
+  it('falha quando o servidor não está configurado (503)', async () => {
+    const fetcher = vi.fn(async () => new Response(JSON.stringify({ code: 'not_configured' }), { status: 503 }));
+    await expect(startCheckout('MW-1', ['planting-almanac'], fetcher as unknown as typeof fetch)).rejects.toThrow();
   });
 });

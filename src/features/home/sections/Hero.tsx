@@ -10,8 +10,9 @@ import {
 import { useRef, useState } from 'react';
 
 import { DEFAULT_ZONE, MONTHS_LONG, nextSowing } from '@/shared/calendar';
+import { ALMANAC } from '@/shared/catalog';
 import { ctaLabel, ctaMeta, hero, tag } from '@/shared/content';
-import { Book, ButtonLink, cn, container, PlantTag } from '@/shared/design-system';
+import { AddToCart, Book, ButtonLink, cn, container, PlantTag } from '@/shared/design-system';
 import { cascade, cascadeItem, duration, easing, settleVariants } from '@/shared/motion/tokens';
 
 /** Etiqueta "Sow this month" a partir da data de hoje (zona 7 quando a pessoa não informou a sua — 04). */
@@ -102,9 +103,12 @@ export function Hero() {
             {hero.body}
           </motion.p>
           <motion.div variants={cascadeItem} className="mt-8">
-            <ButtonLink id="hero-cta" href="/checkout" className="w-full sm:w-auto">
-              {ctaLabel}
-            </ButtonLink>
+            <div id="hero-cta" className="flex flex-col gap-3 sm:flex-row">
+              <AddToCart title={ALMANAC} label={ctaLabel} inCartVariant="secondary" />
+              <ButtonLink href="/#books" variant="secondary">
+                {hero.browse}
+              </ButtonLink>
+            </div>
             <p className="mt-3 text-body-s text-muted-inverse">{ctaMeta}</p>
           </motion.div>
           <motion.div variants={cascadeItem} className="mt-10 hidden lg:block" aria-live="polite">
